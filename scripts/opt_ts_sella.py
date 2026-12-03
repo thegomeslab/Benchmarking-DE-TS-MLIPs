@@ -119,15 +119,15 @@ if __name__ == '__main__':
         raise ValueError(f"Unknown calculator {calculator}")
     atoms.calc = calc
     dirname, fname = os.path.split(xyzfile)
-    outfile = os.path.join(dirname, "opt_"+fname+".traj")
+    outfile = os.path.join(dirname, "opt300_"+fname+".traj")
 
     dyn = Sella(
         atoms,
         trajectory=outfile,
     ) 
-    dyn.run(5e-3, 50)
+    dyn.run(5e-3, 3000)
     
     opt_atoms = read(outfile, index=':')
-    outfile = os.path.join(dirname, "opt_"+fname)
+    outfile = os.path.join(dirname, "opt300_"+fname)
     write(outfile, opt_atoms)
-    write(os.path.join(dirname,"sella_ts_guess.xyz"),opt_atoms[-1],format="xyz")
+    write(os.path.join(dirname,"sella300_ts_guess.xyz"),opt_atoms[-1],format="xyz")
