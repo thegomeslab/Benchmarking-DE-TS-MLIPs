@@ -125,7 +125,7 @@ if __name__ == '__main__':
         atoms,
         trajectory=outfile,
     ) 
-    dyn.run(5e-3, 3000)
+    dyn.run(5e-3, 300)
     
     opt_atoms = read(outfile, index=':')
     outfile = os.path.join(dirname, "opt300_"+fname)
